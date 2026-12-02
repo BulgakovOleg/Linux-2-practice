@@ -46,6 +46,14 @@ def add_new_student(name, grades_str):
     students_db.append(new_student)
     print(f" Студент {name} успешно добавлен с ID {new_id}!")
 
+def delete_student(student_id):
+    student = find_student_by_id(student_id)
+    if student is None:
+        print("Студент не найден")
+        return
+
+    students_db.remove(student)
+    print(f"Студент {student['name']} удалён.")
 
 def print_report():
     # Выводит красивый отчет по всем студентам
